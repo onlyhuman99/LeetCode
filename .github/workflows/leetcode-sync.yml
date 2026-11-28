@@ -26,6 +26,18 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
 
+      - name: Check LeetCode secrets
+        env:
+          LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
+          LEETCODE_CSRF_TOKEN: ${{ secrets.LEETCODE_CSRF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+
+          for name in ["LEETCODE_SESSION", "LEETCODE_CSRF_TOKEN"]:
+              value = os.getenv(name, "")
+              print(f"{name}: present={bool(value)}, length={len(value)}")
+          PY
       - name: Sync LeetCode
         env:
           LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
